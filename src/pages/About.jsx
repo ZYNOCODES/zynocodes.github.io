@@ -32,7 +32,7 @@ export default function About() {
       <h1 className="h-title mt-8 max-w-[18ch]">I’m Zineeddine Boumrar, a backend and security engineer.</h1>
       <div className="mt-[clamp(32px,4vw,56px)] grid gap-x-20 gap-y-12 lg:grid-cols-[1.5fr_1fr]">
         <div>
-          <p className="max-w-[56ch] text-xl leading-relaxed">I build the systems behind factories, call centres, vehicle fleets and payment flows. I work mainly with Node.js, and I care about what happens when two people act at once, a cable fails or a message arrives twice.</p>
+          <p className="max-w-[34em] text-xl leading-relaxed">I build the systems behind factories, call centres, vehicle fleets and payment flows. I work mainly with Node.js, and I care about what happens when two people act at once, a cable fails or a message arrives twice.</p>
           {parts.map(([h, body]) => <section key={h} className="mt-12"><h2 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-semibold tracking-tight">{h}</h2><p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-slate">{body}</p></section>)}
         </div>
         <aside className="lg:sticky lg:top-24 lg:self-start">

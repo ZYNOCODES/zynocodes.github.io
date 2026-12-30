@@ -49,7 +49,7 @@ function Body({ project, page = false }) {
         </div>
         <figure className="mt-10">
           <div ref={stageRef} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHeld(true); }} onPointerLeave={() => setHeld(false)} className="grid place-items-center rounded-xl bg-mist p-3 md:p-6" style={{ height: stage, '--stage': stage }}>
-            <Shot key={shot[0]} project={project} shot={shot} eager sizes="(min-width: 1200px) 1150px, 95vw" className="swap max-h-[calc(var(--stage)-24px)] w-auto max-w-full rounded-lg object-contain shadow-xl md:max-h-[calc(var(--stage)-48px)]" />
+            <Shot key={shot[0]} project={project} shot={shot} eager sizes="(min-width: 1200px) 1150px, 95vw" className="swap h-auto w-[min(100%,var(--full),calc((var(--stage)-24px)*var(--ratio)))] rounded-lg shadow-xl md:w-[min(100%,var(--full),calc((var(--stage)-48px)*var(--ratio)))]" />
           </div>
           <div className="mt-1 flex min-h-13 items-center justify-between gap-4"><figcaption className="leading-snug text-slate">{shot[1]}</figcaption>
             {count > 1 && <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause the screens' : 'Play the screens'} className="-mr-3 grid size-11 shrink-0 place-items-center text-slate hover:text-accent">{playing ? <Pause size={20} aria-hidden /> : <Play size={20} aria-hidden />}</button>}

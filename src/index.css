@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 
 /* Cool white, navy, slate, one blue. Nothing else carries colour except the screenshots. */
+/* System fonts scaled to the size of the web fonts, so the text does not move when these arrive. */
+@font-face { font-family: 'Instrument Fallback'; font-weight: 400 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 101.15%; ascent-override: 95.90%; descent-override: 24.72%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Fallback'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 96.77%; ascent-override: 100.24%; descent-override: 25.83%; line-gap-override: 0%; }
+@font-face { font-family: 'Funnel Fallback'; font-weight: 400 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 99.72%; ascent-override: 100.28%; descent-override: 25.07%; line-gap-override: 0%; }
+
 @theme {
   --color-paper: #f5f7fa;
   --color-mist: #e3e9f1;
@@ -12,8 +17,8 @@
   --color-sky: #9dbdff;
   --color-board: #173f9f;
   --color-danger: #b3261e;
-  --font-sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Funnel Display Variable', 'Instrument Sans Variable', Arial, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Fallback', Arial, sans-serif;
+  --font-display: 'Funnel Display Variable', 'Funnel Fallback', Arial, sans-serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

@@ -9,7 +9,7 @@ export default {
   updated: '2026-12-30',
   // Paste the content value of the verification tags here. Empty means no tag is written.
   googleVerification: env.GOOGLE_SITE_VERIFICATION || '',
-  bingVerification: env.BING_SITE_VERIFICATION || '',
+  bingVerification: env.BING_SITE_VERIFICATION || 'C75330D115AB276A14060A0D021F0E90',
   // Optional key from https://www.bing.com/indexnow. The build then publishes the key file.
   indexNowKey: env.INDEXNOW_KEY || '',
 };
