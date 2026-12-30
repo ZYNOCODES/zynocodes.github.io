@@ -38,7 +38,7 @@ const list = [
   ['realtime', 'Real-time applications', 'backend', 'Production events, vehicle positions and call states appear on screen as they happen.', 'socketio monitoring websockets jobs', 'mes gps ivr lcm', 'real time'],
   ['validation', 'Request validation', 'backend', 'Input is checked before it reaches the business logic, and environment settings are checked at startup.', 'express secureapi rest', 'hr toodir work', 'joi zod input'],
   ['ratelimit', 'Rate limiting', 'backend', 'Separate limits for sign-in, one-time codes and ordinary traffic.', 'redis secureapi express', 'toodir ivr work', 'throttling'],
-  ['tcp', 'TCP gateways', 'backend', 'Framing and decoding binary messages from vehicle trackers, isolated from the sockets so they can be tested alone.', 'nodejs realtime websockets', 'gps sockets', 'protocol socket parser'],
+  ['tcp', 'TCP gateways', 'backend', 'Framing and decoding raw messages from vehicle trackers, isolated from the sockets so they can be tested alone.', 'nodejs realtime websockets', 'gps sockets', 'protocol socket parser'],
   // Languages
   ['javascript', 'JavaScript', 'languages', 'The language I write most, on the server and in the browser.', 'nodejs react typescript', 'mes gps work', 'js es6 modern'],
   ['typescript', 'TypeScript', 'languages', 'Typed code for larger services and 3D scenes.', 'nestjs javascript react', 'ivr vellmare', 'ts'],
