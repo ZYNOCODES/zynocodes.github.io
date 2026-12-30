@@ -8,7 +8,8 @@ export default {
   // Date of the last real content change. Search engines use it, so change it only when the text changes.
   updated: '2026-12-30',
   // Paste the content value of the verification tags here. Empty means no tag is written.
-  googleVerification: env.GOOGLE_SITE_VERIFICATION || '',
+  // The files public/google*.html and public/BingSiteAuth.xml do the same job. Keep them, or the site loses its verification.
+  googleVerification: env.GOOGLE_SITE_VERIFICATION || 'CuwPxb7LnGbVBA6JRB5r64cSt29I_uMDK3HCfDgjDmU',
   bingVerification: env.BING_SITE_VERIFICATION || 'C75330D115AB276A14060A0D021F0E90',
   // Optional key from https://www.bing.com/indexnow. The build then publishes the key file.
   indexNowKey: env.INDEXNOW_KEY || '',
