@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* Cool white, navy, slate, one blue. Nothing else carries colour except the screenshots. */
+@theme {
+  --color-paper: #f5f7fa;
+  --color-mist: #e3e9f1;
+  --color-line: #d3dbe6;
+  --color-slate: #526077;
+  --color-ink: #101c30;
+  --color-deep: #1a2a44;
+  --color-accent: #1f57d6;
+  --color-sky: #9dbdff;
+  --color-board: #173f9f;
+  --color-danger: #b3261e;
+  --font-sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Funnel Display Variable', 'Instrument Sans Variable', Arial, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Room and permission for the pinned opening story. Same condition as STORY in Hero.jsx. */
+@custom-variant story (@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference));
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-paper); color: var(--color-ink); font: 400 17px/1.6 var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sky); }
+  button, a, input { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@utility wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(20px, 4.4vw, 64px); }
+@utility band { padding-block: clamp(80px, 10vw, 160px); }
+@utility h-title { font-size: clamp(2.3rem, 4.9vw, 4.5rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; }
+@utility h-item { font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 clamp(15px, 1.6vw, 20px); border-radius: 8px;
+  font-weight: 600; background: var(--color-ink); color: #fff; transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+  &:hover { background: var(--color-accent); }
+  &:active { transform: scale(0.98); }
+}
+@utility btn-line {
+  background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+  &:hover { background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px currentColor; }
+}
+/* Underline is redrawn from the left on hover. */
+@utility link {
+  font-weight: 600; padding-block: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.45s var(--ease-out-soft);
+  &:hover { animation: redraw 0.55s var(--ease-out-soft); }
+}
+@utility panel { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px rgb(16 28 48 / 0.08), 0 24px 48px -24px rgb(16 28 48 / 0.28); }
+
+input[type='range'] { appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--color-line); }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--color-line); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: var(--color-accent); border: 4px solid #fff; box-shadow: 0 0 0 1px var(--color-accent); }
+input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent); border: 4px solid #fff; box-shadow: 0 0 0 1px var(--color-accent); }
+
+@layer components {
+  /* The stack: flat planes seen from above. No perspective, so a vertical shift equals a shift in height. */
+  .stack { position: relative; width: 760px; height: 700px; transform-origin: 0 0; }
+  .plane-slot { position: absolute; left: 330px; top: 350px; width: 0; height: 0; }
+  .plane {
+    position: absolute; width: 520px; height: 340px; left: -260px; top: -170px; overflow: hidden; border-radius: 10px; background: #fff;
+    transform: rotateX(55deg) rotateZ(-40deg); outline: 1px solid rgb(16 28 48 / 0.16);
+  }
+  /* These offsets are "straight down" once projected, which gives each plane its thickness. */
+  .plane-edge { position: absolute; width: 520px; height: 340px; left: -260px; top: -170px; border-radius: 10px; transform: rotateX(55deg) rotateZ(-40deg);
+    box-shadow: -2px 2.4px #b9c5d6, -4px 4.8px #b9c5d6, -6px 7.2px #b9c5d6, -8px 9.6px #a9b7cb, -34px 40px 50px -6px rgb(16 28 48 / 0.22); }
+
+  .shot-frame { overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgb(16 28 48 / 0.12), 0 30px 60px -30px rgb(16 28 48 / 0.4); }
+  .on-dark .shot-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22); }
+  .shot-frame img { transition: transform 0.9s var(--ease-out-soft); }
+  .shot-frame:hover img { transform: scale(1.02); }
+
+  .caret { display: inline-block; width: 8px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: currentColor; animation: blink 1s steps(2) infinite; }
+  .update { transform: translate(var(--x), var(--y)); animation: travel 4s cubic-bezier(0.6, 0, 0.3, 1) infinite paused; }
+  .network[data-run='true'] .update { animation-play-state: running; }
+
+  .case { animation: case-in 0.6s var(--ease-out-soft); }
+  .case[data-state='closed'] { animation: case-out 0.28s ease-in forwards; }
+  .swap { animation: swap 0.45s var(--ease-out-soft); }
+}
+@keyframes redraw { from { background-size: 0 1px; } }
+@keyframes case-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes case-out { to { clip-path: inset(100% 0 0 0); } }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+@keyframes blink { to { opacity: 0; } }
+@keyframes travel {
+  0%, 12% { transform: translate(var(--x), var(--y)); }
+  45%, 57% { transform: translate(var(--cx), var(--cy)); }
+  90%, 100% { transform: translate(var(--x), var(--y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@layer components {
+  .scene { overflow: visible; font-family: var(--font-sans); }
+  .scene-card { filter: drop-shadow(0 14px 18px rgb(16 28 48 / 0.13)); }
+  .scene-run { offset-rotate: 0deg; animation: run linear infinite; }
+  .scene-lane { animation: lane 2.4s linear infinite; }
+  .scene-road { animation: road 1.6s linear infinite; }
+  .scene-wave { animation: wave 1.8s ease-in-out infinite; }
+  .scene-beam { animation: beam 2.2s ease-in-out infinite; }
+  .scene-label { animation: label-out 4.5s var(--ease-out-soft) infinite; clip-path: inset(0 -20px -20px -20px); }
+  /* A picture off screen, or not the current step, does not animate. */
+  .scene-off * { animation-play-state: paused !important; }
+}
+@keyframes run { 0% { offset-distance: 0%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes lane { from { transform: translateX(-54px); } to { transform: translateX(0); } }
+@keyframes road { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 60; } }
+@keyframes wave { 0%, 100% { opacity: 0.25; } 45% { opacity: 1; } }
+@keyframes beam { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.6; } }
+@keyframes label-out { 0% { transform: translateY(-70px); } 45%, 100% { transform: none; } }
+@layer components { .pulse { bottom: 0; animation: climb 3.4s cubic-bezier(0.5, 0, 0.5, 1) infinite; } }
+@keyframes climb { 0% { bottom: 0; opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { bottom: calc(100% - 9px); opacity: 0; } }
+@layer components {
+  .rise { animation: rise 0.9s var(--ease-out-soft) backwards; }
+  /* The size of the opening picture is known before the script measures it, so nothing moves. */
+  .stack-box { width: 100%; max-width: 760px; justify-self: center; aspect-ratio: 660 / 700; overflow-x: clip; }
+  @media (min-width: 614px) { .stack-box { aspect-ratio: 760 / 700; } }
+  @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    .stack-box { width: min(912px, 53vw, 848px, calc((100vh - 90px))); max-width: none; overflow: visible; }
+  }
+  /* The skills board: a wire leaves the chosen skill and reaches the ones it works with. */
+  .port { flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.55); transition: background-color 0.25s, border-color 0.25s, transform 0.25s; }
+  .skill > button { transition: color 0.25s; }
+  .skill > button:hover .port { border-color: #fff; }
+  .skill[data-link='near'] .port { background: var(--color-sky); border-color: var(--color-sky); }
+  .skill[data-link='on'] .port { background: #fff; border-color: #fff; transform: scale(1.45); }
+  .wire { fill: none; stroke: var(--color-sky); stroke-width: 1.75; stroke-dasharray: 1; animation: wire 0.7s var(--ease-out-soft) backwards; }
+}
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes wire { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

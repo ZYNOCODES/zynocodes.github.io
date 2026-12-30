@@ -1,0 +1,246 @@
+{
+ "concrast/admin-orders": [
+  1440,
+  900
+ ],
+ "concrast/admin-site-editor": [
+  1440,
+  900
+ ],
+ "concrast/home": [
+  1440,
+  900
+ ],
+ "fidelyra/cards": [
+  824,
+  1784
+ ],
+ "fidelyra/circles": [
+  824,
+  1784
+ ],
+ "fidelyra/home": [
+  824,
+  1784
+ ],
+ "fidelyra/merchant-home": [
+  1440,
+  900
+ ],
+ "gps/dashboard": [
+  1440,
+  900
+ ],
+ "gps/device-track": [
+  1440,
+  900
+ ],
+ "hr/mission-presence": [
+  1440,
+  900
+ ],
+ "hr/missions": [
+  1440,
+  900
+ ],
+ "hr/overview": [
+  1440,
+  900
+ ],
+ "hr/regions": [
+  1440,
+  900
+ ],
+ "ivr/admin-dashboard": [
+  1440,
+  900
+ ],
+ "ivr/admin-tenants": [
+  1440,
+  900
+ ],
+ "ivr/client-analytics": [
+  1440,
+  900
+ ],
+ "ivr/client-campaigns": [
+  1440,
+  900
+ ],
+ "ivr/client-dashboard": [
+  1440,
+  900
+ ],
+ "kidsybook/admin-clients": [
+  1440,
+  900
+ ],
+ "kidsybook/mobile-signin": [
+  824,
+  1784
+ ],
+ "kidsybook/web-home": [
+  1440,
+  900
+ ],
+ "lcm/display-line-1": [
+  1440,
+  900
+ ],
+ "lcm/operations": [
+  1440,
+  900
+ ],
+ "lcm/quality": [
+  1440,
+  900
+ ],
+ "lcm/repair-workspace": [
+  1440,
+  900
+ ],
+ "maqam/arrival": [
+  1440,
+  900
+ ],
+ "maqam/scene-1": [
+  1440,
+  900
+ ],
+ "maqam/scene-3": [
+  1440,
+  900
+ ],
+ "maqam/scene-6": [
+  1440,
+  900
+ ],
+ "mes/daemon-monitor": [
+  1440,
+  900
+ ],
+ "mes/dashboard-quality": [
+  1440,
+  900
+ ],
+ "mes/display-tv": [
+  1440,
+  900
+ ],
+ "mes/end-assembly-printed": [
+  1440,
+  810
+ ],
+ "mes/liberation-scan": [
+  800,
+  600
+ ],
+ "mes/logistics-pallet": [
+  1440,
+  810
+ ],
+ "mes/pallet-manager-station": [
+  886,
+  695
+ ],
+ "mes/product-traceability": [
+  1440,
+  900
+ ],
+ "mes/repair-pending": [
+  1440,
+  900
+ ],
+ "perimo/dashboard": [
+  1440,
+  900
+ ],
+ "perimo/new-delivery": [
+  1440,
+  900
+ ],
+ "perimo/rack-front": [
+  1440,
+  900
+ ],
+ "perimo/storage-3d": [
+  1440,
+  900
+ ],
+ "perimo/website-home": [
+  1440,
+  900
+ ],
+ "qrpay/admin-audit": [
+  1440,
+  900
+ ],
+ "qrpay/admin-dashboard": [
+  1440,
+  900
+ ],
+ "qrpay/admin-transaction-details": [
+  1440,
+  900
+ ],
+ "qrpay/mobile-customer-home": [
+  824,
+  1784
+ ],
+ "qrpay/mobile-merchant-home": [
+  824,
+  1784
+ ],
+ "sav/staff-dashboard": [
+  1440,
+  900
+ ],
+ "sav/staff-satisfaction": [
+  1440,
+  900
+ ],
+ "sav/staff-ticket-details": [
+  1440,
+  900
+ ],
+ "sav/staff-tickets": [
+  1440,
+  900
+ ],
+ "toodir/mobile-signin": [
+  824,
+  1784
+ ],
+ "toodir/website-login": [
+  1440,
+  900
+ ],
+ "vellmare/aerial": [
+  1440,
+  900
+ ],
+ "vellmare/cove": [
+  900,
+  675
+ ],
+ "vellmare/render-living": [
+  1440,
+  900
+ ],
+ "vellmare/room": [
+  1000,
+  750
+ ],
+ "vellmare/sea": [
+  1000,
+  750
+ ],
+ "youtube/direct-videos": [
+  1440,
+  900
+ ],
+ "youtube/home": [
+  1440,
+  900
+ ]
+}
